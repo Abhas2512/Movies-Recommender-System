@@ -18,8 +18,10 @@ if not API_KEY:
 # ===================== LOAD DATA =====================
 @st.cache_data
 def load_data():
-    movies = pickle.load(open("../movies.pkl", "rb"))
-    similarity = pickle.load(open("../similarity.pkl", "rb"))
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    movies = pickle.load(open(os.path.join(BASE_DIR, "movies.pkl"), "rb"))
+    similarity = pickle.load(open(os.path.join(BASE_DIR, "similarity.pkl"), "rb"))
 
     return movies, similarity
 
